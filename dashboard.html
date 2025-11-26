@@ -1,0 +1,90 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>NeoPortal — Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="background"></div>
+
+  <div class="dashboard-wrap">
+    <div class="header">
+      <h1>NeoPortal Dashboard</h1>
+      <div class="top-right">
+        <button class="btn-add" id="btnAddUser">+ Add User</button>
+        <button class="btn btn-logout" id="btnLogout">Logout</button>
+      </div>
+    </div>
+
+    <div class="cards-grid" id="cardsGrid">
+      <!-- User cards injected here -->
+    </div>
+  </div>
+
+  <!-- Add Modal -->
+  <div class="modal" id="modalAdd">
+    <div class="panel">
+      <h3>Add user</h3>
+      <div class="row"><input id="a_name" placeholder="Full name"></div>
+      <div class="row"><input id="a_age" placeholder="Age" type="number"><input id="a_phone" placeholder="Phone"></div>
+      <div class="row"><input id="a_email" placeholder="Email" type="email"></div>
+      <div class="row"><select id="a_gender"><option value="">Select gender</option><option>Male</option><option>Female</option><option>Other</option></select><input id="a_password" placeholder="Password" type="password"></div>
+      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:8px;">
+        <button id="addCancel" class="btn">Cancel</button>
+        <button id="addSave" class="btn">Add</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Modal -->
+  <div class="modal" id="modalEdit">
+    <div class="panel">
+      <h3>Edit user</h3>
+      <div id="verifyRow" class="row">
+        <input id="v_password" placeholder="Enter current password" type="password">
+        <button id="v_check" class="btn">Verify</button>
+      </div>
+
+      <div id="editRow" style="display:none; margin-top:8px;">
+        <div class="row"><input id="e_name" placeholder="Full name"></div>
+        <div class="row"><input id="e_age" placeholder="Age" type="number"><input id="e_phone" placeholder="Phone"></div>
+        <div class="row"><input id="e_email" placeholder="Email" type="email"></div>
+        <div class="row"><select id="e_gender"><option value="">Select gender</option><option>Male</option><option>Female</option><option>Other</option></select><input id="e_password" placeholder="New password" type="password"></div>
+        <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:8px;">
+          <button id="editCancel" class="btn">Cancel</button>
+          <button id="editSave" class="btn">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Modal -->
+  <div class="modal" id="modalDelete">
+    <div class="panel">
+      <h3>Delete user?</h3>
+      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:8px;">
+        <button id="delNo" class="btn">Cancel</button>
+        <button id="delYes" class="btn" style="background:linear-gradient(180deg,var(--danger),#ff4d4d); color:#fff">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- User Details Modal (new) -->
+  <div class="modal" id="modalDetails">
+    <div class="panel" id="detailsPanel">
+      <div class="close-topright" id="detailsClose">✕</div>
+      <h3>User details</h3>
+      <div class="details-grid" id="detailsGrid">
+        <!-- details populated dynamically -->
+      </div>
+      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:12px;">
+        <button class="btn" id="detailsCloseBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>NeoPortal — Login / Register</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="background"></div>
+
+  <div class="container">
+    <div class="form-wrap">
+      <div class="form-title">NeoPortal</div>
+
+      <div class="toggle-row">
+        <button id="btnLogin" class="active">Login</button>
+        <button id="btnRegister">Register</button>
+      </div>
+
+      <!-- Login -->
+      <form id="loginForm" class="form">
+        <input type="email" id="loginEmail" placeholder="Email" required>
+        <input type="password" id="loginPassword" placeholder="Password" required>
+        <button class="submit" type="submit">Login</button>
+        <div class="note">Login with registered credentials.</div>
+      </form>
+
+      <!-- Register -->
+      <form id="registerForm" class="form" style="display:none;">
+        <input type="text" id="regName" placeholder="Full name" required>
+        <div class="row">
+          <div class="col"><input type="number" id="regAge" placeholder="Age" required></div>
+          <div class="col"><input type="text" id="regPhone" placeholder="Phone" required></div>
+        </div>
+        <input type="email" id="regEmail" placeholder="Email" required>
+        <div class="row">
+          <div class="col">
+            <select id="regGender" required>
+              <option value="" disabled selected>Choose gender</option>
+              <option>Male</option>
+              <option>Female</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="col"><input type="password" id="regPassword" placeholder="Password (min 8, 1 UPPER, 1 special)" required></div>
+        </div>
+        <button class="submit" type="submit">Register</button>
+        <div class="note">After registering you must login with your credentials.</div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
